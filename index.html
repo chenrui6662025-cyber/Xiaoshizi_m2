@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xiaoshizi ERP System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        .view {
+            display: none;
+        }
+        .view.active {
+            display: block;
+        }
+        .hero-gradient {
+            background: linear-gradient(180deg, #064e3b 0%, #022c22 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+    <nav class="bg-emerald-800 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-14">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        </svg>
+                    </div>
+                    <span class="text-lg font-semibold tracking-tight">Xiaoshizi ERP System</span>
+                </div>
+                <div class="flex items-center space-x-1">
+                    <a href="#" onclick="showView('home')" class="px-4 py-2 rounded-md text-sm font-medium bg-emerald-700 text-white hover:bg-emerald-600 transition">Dashboard</a>
+                    <a href="#" onclick="showView('privacy')" class="px-4 py-2 rounded-md text-sm font-medium text-emerald-100 hover:bg-emerald-700 hover:text-white transition">Privacy</a>
+                    <a href="#" onclick="showView('terms')" class="px-4 py-2 rounded-md text-sm font-medium text-emerald-100 hover:bg-emerald-700 hover:text-white transition">Terms</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home-view" class="view active">
+            <div class="hero-gradient min-h-[calc(100vh-56px)]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                    <div class="grid lg:grid-cols-5 gap-8 items-center">
+                        <div class="lg:col-span-2 order-2 lg:order-1">
+                            <div class="glass-card rounded-2xl shadow-2xl p-8">
+                                <div class="flex items-center justify-center mb-6">
+                                    <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center">
+                                        <svg class="w-8 h-8 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <h2 class="text-2xl font-bold text-gray-800 text-center mb-2">Secure Login</h2>
+                                <p class="text-gray-500 text-center text-sm mb-6">Authorized Employees Only</p>
+                                
+                                <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-4 mb-6">
+                                    <div class="flex items-start">
+                                        <svg class="w-5 h-5 text-emerald-600 mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                                        </svg>
+                                        <div>
+                                            <p class="text-emerald-800 font-medium text-sm">Internal Access Restricted</p>
+                                            <p class="text-emerald-600 text-xs mt-1">This portal is reserved exclusively for Shenzhenshixiaoshizimaoyiyouxianggongsi staff members.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <form class="space-y-5">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1.5">Username</label>
+                                        <input type="text" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-gray-900" placeholder="Enter your username">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1.5">Password</label>
+                                        <input type="password" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-gray-900" placeholder="Enter your password">
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="remember" class="h-4 w-4 text-emerald-600 focus:ring-emerald-500 border-gray-300 rounded">
+                                        <label for="remember" class="ml-2 text-sm text-gray-600">Keep me signed in</label>
+                                    </div>
+                                    <button type="submit" class="w-full bg-emerald-800 text-white py-3 rounded-lg font-semibold hover:bg-emerald-700 transition shadow-lg shadow-emerald-800/30">
+                                        Access System
+                                    </button>
+                                </form>
+
+                                <div class="mt-6 text-center">
+                                    <p class="text-xs text-gray-500">
+                                        Access issues? Contact administrator<br>
+                                        <a href="mailto:2362337168@qq.com" class="text-emerald-600 hover:text-emerald-700 font-medium">2362337168@qq.com</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-3 order-1 lg:order-2 text-white">
+                            <div class="inline-block px-3 py-1 bg-emerald-700/50 rounded-full text-emerald-200 text-sm font-medium mb-6">
+                                Enterprise Resource Planning
+                            </div>
+                            <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+                                Streamline Your<br>Business Operations
+                            </h1>
+                            <p class="text-emerald-100 text-lg mb-8 leading-relaxed max-w-xl">
+                                A unified platform for managing inventory, orders, and analytics. Built specifically for Shenzhenshixiaoshizimaoyiyouxianggongsi to enhance operational efficiency.
+                            </p>
+                            <div class="grid grid-cols-2 gap-4 max-w-md">
+                                <div class="bg-emerald-700/30 rounded-xl p-4">
+                                    <div class="text-2xl font-bold">256-bit</div>
+                                    <div class="text-emerald-200 text-sm">AES Encryption</div>
+                                </div>
+                                <div class="bg-emerald-700/30 rounded-xl p-4">
+                                    <div class="text-2xl font-bold">24/7</div>
+                                    <div class="text-emerald-200 text-sm">System Uptime</div>
+                                </div>
+                                <div class="bg-emerald-700/30 rounded-xl p-4">
+                                    <div class="text-2xl font-bold">Internal</div>
+                                    <div class="text-emerald-200 text-sm">Use Only</div>
+                                </div>
+                                <div class="bg-emerald-700/30 rounded-xl p-4">
+                                    <div class="text-2xl font-bold">Zero</div>
+                                    <div class="text-emerald-200 text-sm">Third-party Sharing</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="privacy-view" class="view">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                    <div class="bg-emerald-800 px-8 py-6">
+                        <h1 class="text-3xl font-bold text-white">Privacy Policy</h1>
+                        <p class="text-emerald-200 mt-1">Effective Date: March 2024</p>
+                    </div>
+
+                    <div class="p-8 md:p-12 space-y-8">
+                        <section>
+                            <h2 class="text-xl font-semibold text-emerald-800 border-b border-emerald-100 pb-2 mb-4">1. Overview</h2>
+                            <p class="text-gray-600 leading-relaxed">
+                                Welcome to the Xiaoshizi ERP System. This document describes the privacy practices of Shenzhenshixiaoshizimaoyiyouxianggongsi concerning information collected and managed through our internal enterprise platform. This system is designated for exclusive use by company personnel, and access is granted solely to authorized individuals.
+                            </p>
+                        </section>
+
+                        <section>
+                            <h2 class="text-xl font-semibold text-emerald-800 border-b border-emerald-100 pb-2 mb-4">2. Information We Process</h2>
+                            <p class="text-gray-600 leading-relaxed mb-4">
+                                Our ERP system handles the following data categories in support of daily business functions:
+                            </p>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-gray-50 rounded-lg p-4">
+                                    <h3 class="font-medium text-gray-800 mb-2">Operational Data</h3>
+                                    <ul class="text-gray-600 text-sm space-y-1">
+                                        <li>• Inventory and stock records</li>
+                                        <li>• Order processing details</li>
+                                        <li>• Supplier information</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-gray-50 rounded-lg p-4">
+                                    <h3 class="font-medium text-gray-800 mb-2">Employee Data</h3>
+                                    <ul class="text-gray-600 text-sm space-y-1">
+                                        <li>• User credentials and access logs</li>
+                                        <li>• Work performance metrics</li>
+                                        <li>• Department assignments</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section>
+                            <h2 class="text-xl font-semibold text-emerald-800 border-b border-emerald-100 pb-2 mb-4">3. How We Use Your Information</h2>
+                            <p class="text-gray-600 leading-relaxed mb-4">
+                                Data processed within this system serves purely internal objectives:
+                            </p>
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="flex items-start">
+                                    <svg class="w-5 h-5 text-emerald-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    Coordinating supply chain and fulfillment operations
+                                </li>
+                                <li class="flex items-start">
+                                    <svg class="w-5 h-5 text-emerald-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    Producing analytical reports for management review
+                                </li>
+                                <li class="flex items-start">
+                                    <svg class="w-5 h-5 text-emerald-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    Ensuring regulatory and policy compliance
+                                </li>
+                                <li class="flex items-start">
+                                    <svg class="w-5 h-5 text-emerald-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    Maintaining comprehensive audit trails
+                                </li>
+                            </ul>
+                        </section>
+
+                        <section>
+                            <h2 class="text-xl font-semibold text-emerald-800 border-b border-emerald-100 pb-2 mb-4">4. Security Framework</h2>
+                            <p class="text-gray-600 leading-relaxed mb-4">
+                                Protecting your data is our top priority. We implement robust safeguards:
+                            </p>
+                            <div class="bg-emerald-50 rounded-xl p-6">
+                                <div class="space-y-4">
+                                    <div class="flex items-start">
+                                        <div class="w-10 h-10 bg-emerald-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                            </svg>
+                                        </div>
+                                        <div class="ml-4">
+                                            <h4 class="font-semibold text-gray-800">AES-256 Encryption Standard</h4>
+                                            <p class="text-gray-600 text-sm">All stored and transmitted data is secured using 256-bit Advanced Encryption Standard, providing enterprise-grade protection against unauthorized access.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="w-10 h-10 bg-emerald-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                            </svg>
+                                        </div>
+                                        <div class="ml-4">
+                                            <h4 class="font-semibold text-gray-800">Role-Based Access Control</h4>
+                                            <p class="text-gray-600 text-sm">Users can only access features and data relevant to their specific roles, minimizing exposure of sensitive information.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section>
+                            <h2 class="text-xl font-semibold text-emerald-800 border-b border-emerald-100 pb-2 mb-4">5. Third-Party Disclosure</h2>
+                            <div class="bg-amber-50 border-l-4 border-amber-400 p-4 mb-4">
+                                <p class="text-amber-800 font-medium">Strict Internal Use Only</p>
+                                <p class="text-amber-700 text-sm mt-1">We do not distribute, sell, or share any data with external parties.</p>
+                            </div>
+                            <p class="text-gray-600 leading-relaxed">
+                                Exceptions are made solely when required by applicable law, or when necessary to fulfill contractual obligations under binding confidentiality agreements with authorized business partners.
+                            </p>
+                        </section>
+
+                        <section>
+                            <h2 class="text-xl font-semibold text-emerald-800 border-b border-emerald-100 pb-2 mb-4">6. Data Retention & Disposal</h2>
+                            <p class="text-gray-600 leading-relaxed">
+                                Information is retained for durations necessary to fulfill business requirements or as mandated by law. When data is no longer needed, it undergoes secure deletion through certified disposal methods.
+                            </p>
+                        </section>
+
+                        <section>
+                            <h2 class="text-xl font-semibold text-emerald-800 border-b border-emerald-100 pb-2 mb-4">7. Contact Us</h2>
+                            <p class="text-gray-600 leading-relaxed mb-4">
+                                Questions about this policy should be directed to:
+                            </p>
+                            <div class="bg-gray-100 rounded-lg p-4">
+                                <p class="font-medium text-gray-800">Shenzhenshixiaoshizimaoyiyouxianggongsi</p>
+                                <p class="text-gray-600">Email: <a href="mailto:2362337168@qq.com" class="text-emerald-600 hover:text-emerald-700">2362337168@qq.com</a></p>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="terms-view" class="view">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                    <div class="bg-emerald-800 px-8 py-6">
+                        <h1 class="text-3xl font-bold text-white">Terms of Service</h1>
+                        <p class="text-emerald-200 mt-1">Effective Date: March 2024</p>
+                    </div>
+
+                    <div class="p-8 md:p-12 space-y-8">
+                        <section>
+                            <h2 class="text-xl font-semibold text-emerald-800 border-b border-emerald-100 pb-2 mb-4">1. Agreement to Terms</h2>
+                            <p class="text-gray-600 leading-relaxed">
+                                By accessing the Xiaoshizi ERP System, you acknowledge that you are an authorized representative of Shenzhenshixiaoshizimaoyiyouxianggongsi and consent to be bound by these Terms of Service. Unauthorized access attempts are prohibited and may be subject to legal action.
+                            </p>
+                        </section>
+
+                        <section>
+                            <h2 class="text-xl font-semibold text-emerald-800 border-b border-emerald-100 pb-2 mb-4">2. Permitted Usage</h2>
+                            <p class="text-gray-600 leading-relaxed mb-4">
+                                This platform exists to support business operations of Shenzhenshixiaoshizimaoyiyouxianggongsi. Authorized activities include:
+                            </p>
+                            <ul class="list-disc list-inside text-gray-600 space-y-2 ml-2">
+                                <li>Managing inventory, orders, and customer relationships</li>
+                                <li>Generating business reports and analytics</li>
+                                <li>Coordinating with team members on operational tasks</li>
+                                <li>Accessing resources necessary for your job function</li>
+                            </ul>
+                        </section>
+
+                        <section>
+                            <h2 class="text-xl font-semibold text-emerald-800 border-b border-emerald-100 pb-2 mb-4">3. User Obligations</h2>
+                            <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
+                                <h3 class="text-red-800 font-semibold mb-2">Prohibited Conduct:</h3>
+                                <ul class="text-red-700 text-sm space-y-1">
+                                    <li>• Disclosing credentials to unauthorized persons</li>
+                                    <li>• Accessing data beyond your authorization level</li>
+                                    <li>• Using system resources for personal purposes</li>
+                                    <li>• Attempting to bypass security mechanisms</li>
+                                    <li>• Exporting data without proper authorization</li>
+                                </ul>
+                            </div>
+                        </section>
+
+                        <section>
+                            <h2 class="text-xl font-semibold text-emerald-800 border-b border-emerald-100 pb-2 mb-4">4. Account Security</h2>
+                            <p class="text-gray-600 leading-relaxed mb-4">
+                                Safeguarding your credentials is your responsibility. You must:
+                            </p>
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="flex items-start">
+                                    <span class="w-2 h-2 bg-emerald-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                                    Create passwords meeting minimum complexity requirements
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="w-2 h-2 bg-emerald-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                                    Never share authentication credentials with colleagues
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="w-2 h-2 bg-emerald-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                                    Report suspected account compromise immediately
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="w-2 h-2 bg-emerald-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                                    Log out when leaving workstations unattended
+                                </li>
+                            </ul>
+                        </section>
+
+                        <section>
+                            <h2 class="text-xl font-semibold text-emerald-800 border-b border-emerald-100 pb-2 mb-4">5. Confidentiality</h2>
+                            <p class="text-gray-600 leading-relaxed">
+                                All data within this system is proprietary to Shenzhenshixiaoshizimaoyiyouxianggongsi. Users must not disclose, copy, or distribute any information accessed through this platform without explicit authorization from management.
+                            </p>
+                        </section>
+
+                        <section>
+                            <h2 class="text-xl font-semibold text-emerald-800 border-b border-emerald-100 pb-2 mb-4">6. System Monitoring</h2>
+                            <p class="text-gray-600 leading-relaxed">
+                                All system activities are logged and may be reviewed for security and compliance purposes. Users consent to such monitoring as a condition of access. Evidence of policy violations may result in disciplinary measures.
+                            </p>
+                        </section>
+
+                        <section>
+                            <h2 class="text-xl font-semibold text-emerald-800 border-b border-emerald-100 pb-2 mb-4">7. Service Modifications</h2>
+                            <p class="text-gray-600 leading-relaxed">
+                                Shenzhenshixiaoshizimaoyiyouxianggongsi reserves the right to modify, suspend, or discontinue any aspect of this system with or without notice. We are not liable for any interruption of service or loss of data resulting from such changes.
+                            </p>
+                        </section>
+
+                        <section>
+                            <h2 class="text-xl font-semibold text-emerald-800 border-b border-emerald-100 pb-2 mb-4">8. Disclaimer of Warranties</h2>
+                            <p class="text-gray-600 leading-relaxed">
+                                This system is provided "as is" without warranties of any kind, either express or implied. Shenzhenshixiaoshizimaoyiyouxianggongsi does not warrant that the system will be error-free, uninterrupted, or free of viruses or other harmful components.
+                            </p>
+                        </section>
+
+                        <section>
+                            <h2 class="text-xl font-semibold text-emerald-800 border-b border-emerald-100 pb-2 mb-4">9. Limitation of Liability</h2>
+                            <p class="text-gray-600 leading-relaxed">
+                                In no event shall Shenzhenshixiaoshizimaoyiyouxianggongsi be liable for indirect, incidental, special, or consequential damages arising from use of this system, regardless of whether such damages were foreseeable.
+                            </p>
+                        </section>
+
+                        <section>
+                            <h2 class="text-xl font-semibold text-emerald-800 border-b border-emerald-100 pb-2 mb-4">10. Governing Law</h2>
+                            <p class="text-gray-600 leading-relaxed">
+                                These terms shall be governed by and construed in accordance with the laws of the People's Republic of China, without regard to its conflict of law provisions.
+                            </p>
+                        </section>
+
+                        <section>
+                            <h2 class="text-xl font-semibold text-emerald-800 border-b border-emerald-100 pb-2 mb-4">11. Contact</h2>
+                            <div class="bg-gray-100 rounded-lg p-4">
+                                <p class="font-medium text-gray-800">Shenzhenshixiaoshizimaoyiyouxianggongsi</p>
+                                <p class="text-gray-600">Email: <a href="mailto:2362337168@qq.com" class="text-emerald-600 hover:text-emerald-700">2362337168@qq.com</a></p>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 text-white py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                            </svg>
+                        </div>
+                        <span class="text-lg font-semibold">Xiaoshizi ERP System</span>
+                    </div>
+                    <p class="text-gray-400 text-sm max-w-md">
+                        Internal enterprise management platform for Shenzhenshixiaoshizimaoyiyouxianggongsi. All rights reserved.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-3">Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="showView('privacy')" class="text-gray-400 hover:text-white text-sm transition">Privacy Policy</a></li>
+                        <li><a href="#" onclick="showView('terms')" class="text-gray-400 hover:text-white text-sm transition">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-3">Support</h4>
+                    <p class="text-gray-400 text-sm">
+                        <a href="mailto:2362337168@qq.com" class="hover:text-white transition">2362337168@qq.com</a>
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-500 text-sm">&copy; 2024 Shenzhenshixiaoshizimaoyiyouxianggongsi. For internal use only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showView(viewName) {
+            var views = document.querySelectorAll('.view');
+            views.forEach(function(view) {
+                view.classList.remove('active');
+            });
+            var targetView = document.getElementById(viewName + '-view');
+            if (targetView) {
+                targetView.classList.add('active');
+            }
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
